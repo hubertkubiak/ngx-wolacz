@@ -1,0 +1,36 @@
+{
+  "name": "ngx-wolacz",
+  "version": "0.1.0",
+  "description": "Angular pipes for Polish first names in the vocative case (wołacz): {{ name | vocative }}, {{ name | greet }}.",
+  "keywords": [
+    "angular",
+    "pipe",
+    "polish",
+    "vocative",
+    "wolacz",
+    "wołacz",
+    "names",
+    "greeting",
+    "i18n"
+  ],
+  "license": "MIT",
+  "author": "Hubert Kubiak-Zwoliński",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hubertkubiak/ngx-wolacz.git"
+  },
+  "homepage": "https://github.com/hubertkubiak/ngx-wolacz#readme",
+  "bugs": "https://github.com/hubertkubiak/ngx-wolacz/issues",
+  "peerDependencies": {
+    "@angular/core": "^21.0.0 || ^22.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0",
+    "wolacz": "^0.1.1"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
