@@ -95,7 +95,7 @@ const title = computed(() => greet(this.firstName(), { style: 'friendly' }));
 
 | ngx-wolacz | Angular | wolacz |
 | ---------- | ------- | ------ |
-| 0.1.x      | 21, 22  | ^0.1.1 |
+| 0.1.x      | 21, 22  | ^0.1.2 |
 
 ## 🤝 Współtworzenie
 
