@@ -26,7 +26,7 @@
   },
   "dependencies": {
     "tslib": "^2.3.0",
-    "wolacz": "^0.1.1"
+    "wolacz": "^0.1.2"
   },
   "sideEffects": false,
   "publishConfig": {
