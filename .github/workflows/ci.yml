@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:package
+      - name: Pack tarball
+        run: npm pack ./dist/ngx-wolacz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: ngx-wolacz-*.tgz
+          retention-days: 7
+
+  smoke:
+    name: Smoke test in a new Angular ${{ matrix.angular }} app
+    needs: quality
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        angular: [21, 22]
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: package
+      - name: Create an Angular ${{ matrix.angular }} app
+        run: npx -y @angular/cli@${{ matrix.angular }} new smoke --defaults --interactive=false --skip-git --skip-tests
+      - name: Install the packed library
+        working-directory: smoke
+        run: npm install ../package/ngx-wolacz-*.tgz
+      - name: Use both pipes in the root component
+        working-directory: smoke
+        run: |
+          cat > src/app/app.ts <<'TS'
+          import { Component } from '@angular/core';
+          import { GreetPipe, VocativePipe } from 'ngx-wolacz';
+
+          @Component({
+            selector: 'app-root',
+            imports: [VocativePipe, GreetPipe],
+            template: `<h1>Cześć, {{ 'Tomek' | vocative }}!</h1><p>{{ 'Anna' | greet: 'formal' }}</p>`,
+          })
+          export class App {}
+          TS
+      - name: Production build
+        working-directory: smoke
+        run: npx ng build
+
+  ci-ok:
+    name: CI OK
+    if: always()
+    needs: [quality, smoke]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All jobs passed
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1
