@@ -1,6 +1,6 @@
 {
   "name": "ngx-wolacz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Angular pipes for Polish first names in the vocative case (wołacz): {{ name | vocative }}, {{ name | greet }}.",
   "keywords": [
     "angular",
